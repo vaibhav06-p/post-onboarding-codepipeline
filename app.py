@@ -5,14 +5,28 @@ import os
 
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = 'change_this_secret_key'
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv(
-    'SQLALCHEMY_DATABASE_URI',
-    'mysql+pymysql://root:rootpassword@db:3306/fresher_mng'
+# ------------------------------------------------------------------
+# Database + secret key config (RDS + ECS friendly)
+# ------------------------------------------------------------------
+DB_USER = os.getenv("DB_USER", "admin")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "admin123")
+DB_NAME = os.getenv("DB_NAME", "flask-app-db")
+DB_HOST = os.getenv(
+    "DB_HOST",
+    "flask-app-db.c8jgymw46t98.us-east-1.rds.amazonaws.com"
 )
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+DB_PORT = os.getenv("DB_PORT", "3306")
+
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "change_this_secret_key")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+)
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
 
 db = SQLAlchemy(app)
+
 
 
 class Trainer(db.Model):

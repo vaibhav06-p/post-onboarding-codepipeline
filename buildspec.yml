@@ -1,0 +1,12 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Running build.sh..."
+      - chmod +x build.sh
+      - ./build.sh
+
+artifacts:
+  files:
+    - imagedefinitions.json
